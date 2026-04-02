@@ -1,0 +1,16 @@
+import React from "react";
+import { Icon } from "@iconify/react";
+
+const IconsFlags = () => {
+  return (
+    <div className="flex items-end gap-6 flex-wrap">
+      <Icon icon="circle-flags:us" className="w-5 h-5 text-muted-500 dark:text-muted-400" />
+      <Icon icon="circle-flags:us" className="w-8 h-8 text-muted-500 dark:text-muted-400" />
+      <Icon icon="circle-flags:us" className="w-10 h-10 text-muted-500 dark:text-muted-400" />
+      <Icon icon="circle-flags:us" className="w-12 h-12 text-muted-500 dark:text-muted-400" />
+      <Icon icon="circle-flags:us" className="w-14 h-14 text-primary-500" />
+    </div>
+  );
+};
+
+export default IconsFlags;
