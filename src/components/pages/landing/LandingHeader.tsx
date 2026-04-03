@@ -53,21 +53,21 @@ const LandingHeader = () => {
           </p>
           <div className="flex items-center justify-center gap-3 lg:justify-start">
             <ButtonLink
-              href="/"
+              href="/auth-login-v2"
               shape="curved"
               color="primary"
               size="lg"
               className="w-full font-medium md:w-36"
             >
-              Buy Xpulse
+              Log in
             </ButtonLink>
             <ButtonLink
-              href="/demos"
+              href="/auth-wizard"
               size="lg"
               shape="curved"
               className="w-full font-medium md:w-36"
             >
-              Prebuilt Pages
+              Register
             </ButtonLink>
           </div>
           <div className="mt-6 flex items-center justify-center gap-3 lg:justify-start">

@@ -1,4 +1,4 @@
-import React, { type FC, useState, useEffect } from "react";
+import React, { type FC, useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import Prism from "prismjs";
 import "prismjs/components/prism-jsx";
@@ -8,29 +8,34 @@ import LandingThemedCard from "@/components/pages/landing/LandingThemedCard";
 
 import { code } from "@/data/landing";
 
+const tabs = [
+  { label: "Customer", value: "straight" },
+  { label: "Vendor", value: "relaxed" },
+  { label: "Admin", value: "creative" },
+];
+
 const LandingComponents: FC = () => {
   const [activeTab, setActiveTab] = useState("straight");
   const [expanded, setExpanded] = useState(false);
+
   useEffect(() => {
-    const highlight = async () => {
-      await Prism.highlightAll();
-    };
-    highlight();
-  });
+    Prism.highlightAll();
+  }, []);
+
   return (
-    <div className="bg-white py-24 dark:bg-muted-900">
+    <div id="booking" className="bg-white py-24 dark:bg-muted-900">
       <div className="mx-auto w-full max-w-7xl px-4">
         <div className="mb-10 max-w-2xl">
           <p className="mb-4 inline-block rounded-full bg-success-400 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-teal-900">
-            Great Features
+            Booking experience
           </p>
           <h2 className="mx-auto mb-4 font-sans text-4xl font-light leading-tight text-muted-800 dark:text-white ltablet:text-3xl">
-            Build beautiful Components
+            Shape the experience for every role
           </h2>
           <p className="mx-auto mb-4 font-sans leading-normal text-muted-500 dark:text-muted-100 lg:mx-0 lg:max-w-xl ltablet:mx-0 ltablet:max-w-xl">
-            Xpulse ships with all the building blocks you need to build beautiful
-            applications and components. Use the existing components as is or as
-            a starting base for your own. Explore many customization options!
+            Customers need speed and clarity. Vendors need control and response
+            tools. Admins need oversight and reporting. IKANA keeps the same
+            booking journey adaptable to all three.
           </p>
         </div>
 
@@ -40,36 +45,19 @@ const LandingComponents: FC = () => {
               <div className="relative">
                 <div className="mb-4 flex items-center justify-center lg:justify-between">
                   <div className="relative flex w-full max-w-[300px] rounded-full bg-white p-1 font-sans dark:bg-muted-900">
-                    <button
-                      className={`relative z-10 h-9 flex-1 text-sm transition-colors duration-300 ${
-                        activeTab === "straight"
-                          ? `font-medium text-white`
-                          : `text-muted-400 hover:text-muted-500 dark:text-muted-600 dark:hover:text-muted-300`
-                      }`}
-                      onClick={() => setActiveTab("straight")}
-                    >
-                      Straight
-                    </button>
-                    <button
-                      className={`relative z-10 h-9 flex-1 text-sm transition-colors duration-300 ${
-                        activeTab === "relaxed"
-                          ? `font-medium text-white`
-                          : `text-muted-400 hover:text-muted-500 dark:text-muted-600 dark:hover:text-muted-300`
-                      }`}
-                      onClick={() => setActiveTab("relaxed")}
-                    >
-                      Relaxed
-                    </button>
-                    <button
-                      className={`relative z-10 h-9 flex-1 text-sm transition-colors duration-300 ${
-                        activeTab === "creative"
-                          ? `font-medium text-white`
-                          : `text-muted-400 hover:text-muted-500 dark:text-muted-600 dark:hover:text-muted-300`
-                      }`}
-                      onClick={() => setActiveTab("creative")}
-                    >
-                      Creative
-                    </button>
+                    {tabs.map((tab) => (
+                      <button
+                        key={tab.value}
+                        className={`relative z-10 h-9 flex-1 text-sm transition-colors duration-300 ${
+                          activeTab === tab.value
+                            ? `font-medium text-white`
+                            : `text-muted-400 hover:text-muted-500 dark:text-muted-600 dark:hover:text-muted-300`
+                        }`}
+                        onClick={() => setActiveTab(tab.value)}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
                     <div
                       className={`absolute start-1 top-1 h-9 w-1/3 rounded-full bg-primary-500 transition-all duration-300 
                         ${activeTab === "straight" ? "ms-0" : ""} 
@@ -112,42 +100,66 @@ const LandingComponents: FC = () => {
                     <div className="hidden h-full w-16 flex-col border-r border-muted-700/40 md:flex">
                       <div className="flex h-12 w-16 items-center justify-center">
                         <Icon
-                          icon="akar-icons:vscode-fill"
+                          icon="mingcute:calendar-fill"
                           className="h-6 w-6 text-primary-500"
                         />
                       </div>
                       <div className="flex h-12 w-16 items-center justify-center text-muted-400/80">
-                        <Icon icon="lucide:file" className="h-5 w-5" />
+                        <Icon
+                          icon="mingcute:search-2-fill"
+                          className="h-5 w-5"
+                        />
                       </div>
                       <div className="flex h-12 w-16 items-center justify-center text-muted-400/80">
-                        <Icon icon="lucide:search" className="h-5 w-5" />
+                        <Icon
+                          icon="mingcute:notification-fill"
+                          className="h-5 w-5"
+                        />
                       </div>
                       <div className="flex h-12 w-16 items-center justify-center text-muted-400/80">
-                        <Icon icon="lucide:git-branch" className="h-5 w-5" />
+                        <Icon
+                          icon="mingcute:store-2-fill"
+                          className="h-5 w-5"
+                        />
                       </div>
                       <div className="flex h-12 w-16 items-center justify-center text-muted-400/80">
-                        <Icon icon="lucide:bug" className="h-5 w-5" />
+                        <Icon
+                          icon="mingcute:shield-check-fill"
+                          className="h-5 w-5"
+                        />
                       </div>
                       <div className="flex h-12 w-16 items-center justify-center text-muted-400/80">
-                        <Icon icon="lucide:grid-2x2" className="h-5 w-5" />
+                        <Icon
+                          icon="mingcute:line-chart-fill"
+                          className="h-5 w-5"
+                        />
                       </div>
                       <div className="mt-auto flex h-12 w-16 items-center justify-center text-muted-400/80">
-                        <Icon icon="lucide:user" className="h-5 w-5" />
+                        <Icon icon="mingcute:user-3-fill" className="h-5 w-5" />
                       </div>
                       <div className="mb-4 flex h-12 w-16 items-center justify-center text-muted-400/80">
-                        <Icon icon="lucide:settings" className="h-5 w-5" />
+                        <Icon
+                          icon="mingcute:settings-3-fill"
+                          className="h-5 w-5"
+                        />
                       </div>
                     </div>
 
                     <div className="w-full max-w-[calc(100%_-_454px)] grow md:max-w-full">
                       <div className="flex h-12 w-full items-center gap-2 border-b border-muted-700/40 px-6 dark:border-muted-800/40">
-                        <Icon icon="logos:react" className="h-4 w-4" />
+                        <Icon
+                          icon="mingcute:code-fill"
+                          className="h-4 w-4 text-primary-500"
+                        />
                         <span className="font-code text-xs tracking-tighter text-gray-300">
-                          ProfileCard.tsx
+                          booking-summary.tsx
                         </span>
                       </div>
                       <div className="relative hidden h-[calc(100%_-_48px)] w-full select-none ps-6 pt-6 md:block">
-                        <pre className="!-mt-11 !overflow-hidden !bg-transparent language-jsx" tabIndex={0}>
+                        <pre
+                          className="language-jsx !-mt-11 !overflow-hidden !bg-transparent"
+                          tabIndex={0}
+                        >
                           <code className="language-jsx">{code}</code>
                         </pre>
                         <div className="absolute -bottom-8 start-0 h-20 w-full bg-muted-800 blur-xl dark:bg-muted-950"></div>

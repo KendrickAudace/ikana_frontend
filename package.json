@@ -1,11 +1,11 @@
 {
-  "name": "xpulse",
+  "name": "ikana",
   "version": "1.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 4000",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 4000",
     "lint": "next lint",
     "tsc": "tsc -p tsconfig.json --noEmit"
   },
@@ -34,7 +34,7 @@
     "screenfull": "^6.0.2",
     "sharp": "^0.32.6",
     "swiper": "^10.3.1",
-    "xpulse": "file:"
+    "ikana": "file:"
   },
   "devDependencies": {
     "@iconify-icons/fluent": "^1.2.21",

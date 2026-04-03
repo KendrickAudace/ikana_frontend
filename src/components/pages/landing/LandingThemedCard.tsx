@@ -9,36 +9,33 @@ interface LandingThemedCardProps {
   variant?: string;
 }
 
+const roleMeta: Record<
+  string,
+  { title: string; subtitle: string; accent: string }
+> = {
+  straight: {
+    title: "Customer booking",
+    subtitle: "Plan, compare, and pay for a bundled event in one flow.",
+    accent: "bg-primary-500",
+  },
+  relaxed: {
+    title: "Vendor workspace",
+    subtitle: "Manage listings, availability, requests, and payouts.",
+    accent: "bg-success-500",
+  },
+  creative: {
+    title: "Admin oversight",
+    subtitle: "Approve vendors, moderate listings, and review performance.",
+    accent: "bg-warning-500",
+  },
+};
+
 const LandingThemedCard: FC<LandingThemedCardProps> = ({
   expanded,
   variant,
 }) => {
-  //Get avatar shape base on variant prop
-  const getAvatarShape = (variant: any) => {
-    switch (variant) {
-      case "straight":
-        return "rounded";
-      case "relaxed":
-        return "full";
-      case "creative":
-        return "straight";
-      default:
-        return "rounded";
-    }
-  };
-  //Get button shape base on variant prop
-  const getButtonShape = (variant: any) => {
-    switch (variant) {
-      case "straight":
-        return undefined;
-      case "relaxed":
-        return "curved";
-      case "creative":
-        return "full";
-      default:
-        return "rounded";
-    }
-  };
+  const meta = roleMeta[variant || "straight"] || roleMeta.straight;
+
   return (
     <Card
       color="contrast"
@@ -51,77 +48,71 @@ const LandingThemedCard: FC<LandingThemedCardProps> = ({
       }`}
     >
       <div
-        className={`flex w-full flex-col space-y-4
-        ${expanded ? "flex-row items-center justify-center" : ""}
-      `}
+        className={`flex w-full flex-col space-y-4 ${
+          expanded ? "flex-row items-center justify-center" : ""
+        }`}
       >
         <div className={`space-y-4 ${expanded ? "w-58" : "mx-auto w-24"}`}>
-          <Avatar
-            src="/img/avatars/15.svg"
-            shape={getAvatarShape(variant)}
-            mask={variant === "creative" ? "hexed" : undefined}
-            size="xl"
-          />
+          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-muted-200 bg-muted-50 dark:border-muted-800 dark:bg-muted-900">
+            <Avatar
+              src="/img/avatars/15.svg"
+              shape={variant === "creative" ? "straight" : "rounded"}
+              mask={variant === "creative" ? "hexed" : undefined}
+              size="xl"
+            />
+          </div>
         </div>
         <div className="text-center">
+          <div
+            className={`mx-auto mb-3 h-2 w-16 rounded-full ${meta.accent}`}
+          ></div>
           <h3 className="text-lg font-semibold text-muted-800 dark:text-muted-100">
-            Josh Meyers
+            {meta.title}
           </h3>
-          <p className="font-sans text-xs text-muted-400">UI/UX Designer</p>
+          <p className="font-sans text-xs text-muted-400">
+            IKANA platform preview
+          </p>
         </div>
       </div>
       <div
-        className={`mt-4 space-y-6 
-          ${expanded ? "grow px-8 py-6" : "text-center"}
-        `}
+        className={`mt-4 space-y-6 ${
+          expanded ? "grow px-8 py-6" : "text-center"
+        }`}
       >
         <p
-          className={`text-muted-500 dark:text-muted-400 
-            ${
-              expanded
-                ? "max-w-[260px] text-sm"
-                : "mx-auto max-w-[220px] text-xs"
-            }
-          `}
+          className={`text-muted-500 dark:text-muted-400 ${
+            expanded ? "max-w-[260px] text-sm" : "mx-auto max-w-[220px] text-xs"
+          }`}
         >
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ego vero
-          isti, inquam, permitto nullus est igitur.
+          {meta.subtitle}
         </p>
-        <div className="mb-8 flex divide-x divide-muted-200 font-sans dark:divide-muted-800">
+        <div className="mb-8 grid grid-cols-3 gap-3 font-sans">
           <div
-            className={`flex flex-1 flex-col text-center ${
-              expanded ? "pe-6" : "px-3 md:px-4"
+            className={`flex flex-col rounded-xl bg-muted-100 px-3 py-3 text-center dark:bg-muted-900 ${
+              expanded ? "" : ""
             }`}
           >
             <span className="block text-lg font-medium text-muted-700 dark:text-muted-200">
-              15
+              12
             </span>
             <span className="block text-xs font-medium uppercase text-muted-400">
-              Projects
+              Services
             </span>
           </div>
-          <div
-            className={`flex flex-1 flex-col text-center ${
-              expanded ? "px-6" : "px-3 md:px-4"
-            }`}
-          >
+          <div className="flex flex-col rounded-xl bg-muted-100 px-3 py-3 text-center dark:bg-muted-900">
             <span className="block text-lg font-medium text-muted-700 dark:text-muted-200">
-              321
+              3
             </span>
             <span className="block text-xs font-medium uppercase text-muted-400">
-              Friends
+              Vendors
             </span>
           </div>
-          <div
-            className={`flex flex-1 flex-col text-center ${
-              expanded ? "px-6" : "px-3 md:px-4"
-            }`}
-          >
+          <div className="flex flex-col rounded-xl bg-muted-100 px-3 py-3 text-center dark:bg-muted-900">
             <span className="block text-lg font-medium text-muted-700 dark:text-muted-200">
-              78
+              1
             </span>
             <span className="block text-xs font-medium uppercase text-muted-400">
-              Posts
+              Booking
             </span>
           </div>
         </div>
@@ -133,38 +124,41 @@ const LandingThemedCard: FC<LandingThemedCardProps> = ({
           }`}
         >
           <div className={`items-center gap-3 ${expanded ? "flex" : "hidden"}`}>
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-100 text-orange-500 dark:bg-orange-500/10">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-100 text-primary-500 dark:bg-primary-500/10">
               <Avatar
                 size="xxs"
-                shape={getAvatarShape(variant)}
-                mask={variant === "creative" ? "hexed" : undefined}
-                src="https://vuero.cssninja.io/images/icons/stacks/sketch.svg"
+                shape={variant === "creative" ? "straight" : "rounded"}
+                src="/img/avatars/1.svg"
               />
             </div>
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-100 text-orange-500 dark:bg-orange-500/10">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-success-100 text-success-500 dark:bg-success-500/10">
               <Avatar
                 size="xxs"
-                shape={getAvatarShape(variant)}
-                mask={variant === "creative" ? "hexed" : undefined}
-                src="https://vuero.cssninja.io/images/icons/stacks/illustrator.svg"
+                shape={variant === "creative" ? "straight" : "rounded"}
+                src="/img/avatars/2.svg"
               />
             </div>
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-100 text-orange-500 dark:bg-orange-500/10">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-warning-100 text-warning-500 dark:bg-warning-500/10">
               <Avatar
                 size="xxs"
-                shape={getAvatarShape(variant)}
-                mask={variant === "creative" ? "hexed" : undefined}
-                src="https://vuero.cssninja.io/images/icons/stacks/photoshop.svg"
+                shape={variant === "creative" ? "straight" : "rounded"}
+                src="/img/avatars/3.svg"
               />
             </div>
           </div>
-          <div>
+          <div className="flex gap-3">
             <Button
               color="primary"
-              shape={getButtonShape(variant) || 'straight'}
+              shape={
+                variant === "relaxed"
+                  ? "curved"
+                  : variant === "creative"
+                  ? "full"
+                  : "straight"
+              }
               className={`${expanded ? "w-32" : "w-full"}`}
             >
-              View Profile
+              View booking
             </Button>
           </div>
         </div>
